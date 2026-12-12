@@ -62,12 +62,18 @@ function background(time = 0) {
   // Ink-wash storybook night: purple bleeding into deep teal, moon, village.
   inkWashSky(ctx, W, H, time);
   drawVillage(ctx, W);
-  // Cream paper ground the raised maze sits on, rough ink edge.
-  ctx.fillStyle = '#e9d3a0';
-  ctx.beginPath();
-  ctx.moveTo(120, 210); ctx.lineTo(904, 210); ctx.lineTo(990, 590); ctx.lineTo(34, 590);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(42,33,72,0.65)'; ctx.lineWidth = 4; ctx.stroke();
+  // Moonlit canal water fills the lower frame; no empty paper ground.
+  const wg = ctx.createLinearGradient(0, 186, 0, H);
+  wg.addColorStop(0, '#14424f'); wg.addColorStop(1, '#082a38');
+  ctx.fillStyle = wg;
+  ctx.fillRect(0, 186, W, H - 186);
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 40; i++) {
+    const rx = (i * 149 + Math.floor(time * 9 + i * 37)) % W;
+    const ry = 210 + ((i * 53) % 370);
+    ctx.strokeStyle = `rgba(160,225,220,${0.10 + (i % 4) * 0.05})`;
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + 16 + (i % 5) * 9, ry); ctx.stroke();
+  }
 }
 function footer() {
   ctx.fillStyle = '#0d2f33';

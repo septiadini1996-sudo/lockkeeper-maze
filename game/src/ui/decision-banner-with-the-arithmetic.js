@@ -1,24 +1,24 @@
-// Decision banner: the gate arithmetic, spelled out before you commit.
+// Banner v2: slim decision banner, arithmetic still computed and readable.
 import { PALETTE } from '../palette-cream-stone-teal-water.js';
 import { panel, smallLine } from './cream-panel-with-teal-binding.js';
+
 export function drawBanner(ctx, run, x, y, w) {
-  panel(ctx, x, y, w, 96);
+  panel(ctx, x, y, w, 92);
   ctx.fillStyle = PALETTE.teal;
-  ctx.beginPath(); ctx.roundRect(x + 10, y + 10, w - 20, 42, 8); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(x + 10, y + 9, w - 20, 38, 9); ctx.fill();
   ctx.fillStyle = '#fff6df';
-  ctx.font = 'bold 21px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(`WATER ${run.waterBehind} TILES BEHIND YOU`, x + w / 2, y + 38);
+  ctx.font = '700 21px Georgia, serif'; ctx.textAlign = 'center';
+  ctx.fillText(`WATER ${run.waterBehind} TILES BEHIND YOU`, x + w / 2, y + 35);
   ctx.textAlign = 'left';
-  smallLine(ctx, 'Every gate you open redraws the route.', x + 16, y + 72, PALETTE.ink, 16);
-  smallLine(ctx, 'Wrong turn: water comes 3 tiles closer.', x + 16, y + 91, PALETTE.red, 15);
+  smallLine(ctx, 'Every gate you open redraws the route.', x + 18, y + 66, PALETTE.ink, 14.5);
+  smallLine(ctx, 'Wrong turn: water comes 3 tiles closer.', x + 18, y + 84, PALETTE.red, 13.5);
 }
+
 export function drawCallout(ctx, text, x, y) {
-  ctx.font = 'bold 14px Georgia, serif';
-  const w = ctx.measureText(text).width + 24;
-  ctx.fillStyle = PALETTE.paper;
-  ctx.beginPath(); ctx.roundRect(x, y, w, 30, 7); ctx.fill();
-  ctx.strokeStyle = PALETTE.teal; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = PALETTE.ink;
-  ctx.fillText(text, x + 12, y + 20);
+  ctx.font = '700 14px Georgia, serif';
+  const w = ctx.measureText(text).width + 30;
+  panel(ctx, x - w / 2, y - 17, w, 34);
+  ctx.fillStyle = PALETTE.ink; ctx.textAlign = 'center';
+  ctx.fillText(text, x, y + 5);
+  ctx.textAlign = 'left';
 }
