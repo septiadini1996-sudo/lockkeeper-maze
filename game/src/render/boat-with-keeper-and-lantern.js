@@ -1,9 +1,11 @@
-// Boat v2: big readable keeper, lantern glow, sail, wake foam. Drawn at origin.
+// Boat v3: big readable keeper, lantern glow, sail, wake foam. Drawn at
+// origin, sized to the canal: hull spans about one tile so the boat sits
+// IN the bright water between low walls, never on top of them.
 export function drawBoat(ctx, cx, cy, time) {
   const bob = Math.sin(time * 2.2) * 1.6;
   ctx.save();
   ctx.translate(cx, cy + bob);
-  ctx.scale(1.95, 1.95);
+  ctx.scale(1.4, 1.4);
   // lantern halo first, behind everything
   const halo = ctx.createRadialGradient(14, -30, 2, 14, -30, 34);
   halo.addColorStop(0, 'rgba(255,214,120,0.85)');
