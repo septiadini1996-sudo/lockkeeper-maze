@@ -9,6 +9,7 @@ import { drawReeds, drawShell } from './reeds-and-shells-on-the-bank.js';
 import { drawBanks, drawForegroundBanks } from './ink-wash-canal-banks-around-maze.js';
 import { drawGateSplash } from '../feel/water-splash-that-lands-on-the-gate.js';
 import { gateShakeOffset, drawGateDust } from '../feel/gate-shake-with-timber-weight.js';
+import { drawGoldenRoute } from './golden-ink-route-to-exit.js';
 
 export function drawWorld(ctx, run, time, originX, originY) {
   drawBanks(ctx, run, time, originX, originY);
@@ -42,7 +43,7 @@ export function drawWorld(ctx, run, time, originX, originY) {
   for (const gate of run.gates) {
     const p = iso(gate.cell.x, gate.cell.y, originX, originY);
     const shake = gateShakeOffset(time, gate.open);
-    ctx.save(); ctx.translate(p.x + shake, p.y - 8); ctx.scale(1.25, 1.25);
+    ctx.save(); ctx.translate(p.x + shake, p.y - 8); ctx.scale(1.55, 1.55);
     drawGate(ctx, 0, 0, gate, time);
     ctx.restore();
     drawGateSplash(ctx, p.x, p.y + 8, time, gate.open ? 1.4 : 0.8);
@@ -52,6 +53,7 @@ export function drawWorld(ctx, run, time, originX, originY) {
   ctx.save(); ctx.translate(goalP.x, goalP.y - 6); ctx.scale(1.3, 1.3);
   drawExit(ctx, 0, 0, time);
   ctx.restore();
+  drawGoldenRoute(ctx, run, time, originX, originY);
   const boatP = iso(run.boat.px, run.boat.py, originX, originY);
   ctx.fillStyle = 'rgba(4,24,32,0.4)';
   ctx.beginPath(); ctx.ellipse(boatP.x, boatP.y + 14, 34, 9, 0, 0, Math.PI * 2); ctx.fill();

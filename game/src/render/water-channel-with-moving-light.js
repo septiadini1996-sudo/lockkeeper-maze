@@ -4,9 +4,9 @@ import { PALETTE } from '../palette-cream-stone-teal-water.js';
 
 export function drawWater(ctx, cx, cy, time, deep) {
   const g = ctx.createLinearGradient(cx, cy - TILE_H / 2, cx, cy + TILE_H / 2);
-  g.addColorStop(0, deep ? '#0f4a56' : '#17707a');
-  g.addColorStop(0.55, deep ? '#14565e' : '#1d7a7d');
-  g.addColorStop(1, deep ? '#0c3d4a' : '#2b8f8c');
+  g.addColorStop(0, deep ? '#06303e' : '#0a4a5c');
+  g.addColorStop(0.55, deep ? '#083c4a' : '#0d5c6b');
+  g.addColorStop(1, deep ? '#04242f' : '#0f6b74');
   ctx.fillStyle = g;
   diamond(ctx, cx, cy, TILE_W + 2, TILE_H + 2);
   ctx.fill();
@@ -32,8 +32,8 @@ export function drawWater(ctx, cx, cy, time, deep) {
     if (Math.sin(time * 3 + i * 1.7 + cy) > 0.25) ctx.fillRect(sx, sy, 5, 1.6);
   }
   ctx.restore();
-  ctx.strokeStyle = 'rgba(220,250,245,0.28)';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(190,245,240,0.55)';
+  ctx.lineWidth = 1.6;
   diamond(ctx, cx, cy, TILE_W - 3, TILE_H - 3);
   ctx.stroke();
   void PALETTE;
