@@ -2,16 +2,16 @@
 import { PALETTE } from '../palette-cream-stone-teal-water.js';
 import { panel, smallLine } from './cream-panel-with-teal-binding.js';
 export function drawBanner(ctx, run, x, y, w) {
-  panel(ctx, x, y, w, 86);
+  panel(ctx, x, y, w, 96);
   ctx.fillStyle = PALETTE.teal;
-  ctx.beginPath(); ctx.roundRect(x + 10, y + 10, w - 20, 34, 8); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(x + 10, y + 10, w - 20, 42, 8); ctx.fill();
   ctx.fillStyle = '#fff6df';
-  ctx.font = 'bold 17px Georgia, serif';
+  ctx.font = 'bold 21px Georgia, serif';
   ctx.textAlign = 'center';
-  ctx.fillText(`WATER ${run.waterBehind} TILES BEHIND YOU`, x + w / 2, y + 33);
+  ctx.fillText(`WATER ${run.waterBehind} TILES BEHIND YOU`, x + w / 2, y + 38);
   ctx.textAlign = 'left';
-  smallLine(ctx, 'Every gate you open redraws the route.', x + 16, y + 64, PALETTE.ink, 15);
-  smallLine(ctx, 'Wrong turn: water comes 3 tiles closer.', x + 16, y + 82, PALETTE.red, 14);
+  smallLine(ctx, 'Every gate you open redraws the route.', x + 16, y + 72, PALETTE.ink, 16);
+  smallLine(ctx, 'Wrong turn: water comes 3 tiles closer.', x + 16, y + 91, PALETTE.red, 15);
 }
 export function drawCallout(ctx, text, x, y) {
   ctx.font = 'bold 14px Georgia, serif';
