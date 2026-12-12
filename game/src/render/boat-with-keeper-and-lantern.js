@@ -3,7 +3,7 @@ export function drawBoat(ctx, cx, cy, time) {
   const bob = Math.sin(time * 2.2) * 1.6;
   ctx.save();
   ctx.translate(cx, cy + bob);
-  ctx.scale(1.55, 1.55);
+  ctx.scale(1.95, 1.95);
   // lantern halo first, behind everything
   const halo = ctx.createRadialGradient(14, -30, 2, 14, -30, 34);
   halo.addColorStop(0, 'rgba(255,214,120,0.85)');

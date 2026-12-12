@@ -15,11 +15,6 @@ export function drawExit(ctx, cx, cy, time) {
   ctx.quadraticCurveTo(cx + 22, cy - 42 + wave, cx, cy - 38);
   ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#fff6df';
-  ctx.font = 'bold 11px Georgia, serif';
-  ctx.fillText('EXIT', cx + 6, cy - 46 + wave / 2);
-  ctx.fillStyle = PALETTE.red;
-  ctx.font = 'bold 15px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('EXIT', cx, cy + 24);
-  ctx.textAlign = 'left';
+  ctx.font = 'bold 14px Georgia, serif';
+  ctx.fillText('EXIT', cx + 5, cy - 44 + wave / 2);
 }

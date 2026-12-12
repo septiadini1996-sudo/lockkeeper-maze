@@ -94,7 +94,7 @@ function drawPlay(time, bigMap) {
   const boatP = iso(run.boat.px, run.boat.py, 512, 118);
   drawSplash(ctx, boatP.x, boatP.y);
   drawHud(ctx, run, W);
-  drawBanner(ctx, run, 300, 16, 424);
+  drawBanner(ctx, run, 270, 12, 468);
   if (bigMap) {
     panel(ctx, 262, 118, 500, 430, 'THE MAP FILLS AS YOU GO');
     const cell = 29;

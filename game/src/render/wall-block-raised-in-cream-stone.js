@@ -69,17 +69,64 @@ export function drawWallBlock(ctx, cx, cy, height = 40, tint = 0) {
   ctx.lineTo(cx, top + h / 2); ctx.lineTo(cx - w / 2, top);
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle = 'rgba(58,42,24,0.6)'; ctx.lineWidth = 1.2; ctx.stroke();
-  // roof ridge on some blocks, moss cap on others, lamp on a few corners
+  // lit windows on both faces: the house reads at contact-sheet size
   const kind = Math.abs(Math.round(tint)) % 4;
-  if (kind === 0) {
-    ctx.fillStyle = '#7a4a3a';
+  const win = (wx, wy, lit) => {
+    ctx.fillStyle = lit ? '#ffd873' : '#5a4632';
+    ctx.fillRect(wx - 4, wy - 6, 8, 11);
+    ctx.strokeStyle = 'rgba(40,24,16,0.85)'; ctx.lineWidth = 1.4;
+    ctx.strokeRect(wx - 4, wy - 6, 8, 11);
+    ctx.beginPath(); ctx.moveTo(wx, wy - 6); ctx.lineTo(wx, wy + 5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(wx - 4, wy); ctx.lineTo(wx + 4, wy); ctx.stroke();
+  };
+  win(cx - w / 4, top + height * 0.42, kind !== 1);
+  win(cx + w / 4, top + height * 0.42, kind !== 3);
+  if (kind === 0 || kind === 2) win(cx - w / 4, top + height * 0.78, kind === 0);
+  // arched door on the right face of some houses
+  if (kind === 1 || kind === 3) {
+    ctx.fillStyle = '#4a3220';
     ctx.beginPath();
-    ctx.moveTo(cx - w / 2 + 4, top); ctx.lineTo(cx, top - h / 2 - 7);
-    ctx.lineTo(cx + w / 2 - 4, top); ctx.lineTo(cx, top + 3);
+    ctx.moveTo(cx + w / 4 - 5, cy + h / 2 - 2);
+    ctx.lineTo(cx + w / 4 - 5, cy + h / 2 - 16);
+    ctx.quadraticCurveTo(cx + w / 4, cy + h / 2 - 23, cx + w / 4 + 5, cy + h / 2 - 16);
+    ctx.lineTo(cx + w / 4 + 5, cy + h / 2 - 2);
     ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(40,24,16,0.7)'; ctx.stroke();
-    ctx.fillStyle = 'rgba(255,214,150,0.85)';
-    ctx.fillRect(cx - 2, top - h / 2 - 9, 4, 3);
+    ctx.fillStyle = '#e8b34b';
+    ctx.beginPath(); ctx.arc(cx + w / 4 + 2.6, cy + h / 2 - 9, 1.5, 0, Math.PI * 2); ctx.fill();
+  }
+  // pitched roof on every block, two ink tones, ridge cap, eaves shadow
+  const roofTone = ['#7a4a3a', '#6b4234', '#83503c', '#74463a'][kind];
+  ctx.fillStyle = shade(roofTone, -18);
+  ctx.beginPath();
+  ctx.moveTo(cx - w / 2 - 2, top + 2); ctx.lineTo(cx, top - h / 2 - 11);
+  ctx.lineTo(cx, top + h / 2 + 2); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = roofTone;
+  ctx.beginPath();
+  ctx.moveTo(cx + w / 2 + 2, top + 2); ctx.lineTo(cx, top - h / 2 - 11);
+  ctx.lineTo(cx, top + h / 2 + 2); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(40,24,16,0.8)'; ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(cx - w / 2 - 2, top + 2); ctx.lineTo(cx, top - h / 2 - 11);
+  ctx.lineTo(cx + w / 2 + 2, top + 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,220,170,0.5)'; ctx.lineWidth = 1;
+  for (let i = 1; i <= 2; i++) {
+    ctx.beginPath();
+    ctx.moveTo(cx - w / 2 + i * 7, top + 2 - i * 3.4);
+    ctx.lineTo(cx, top + h / 2 + 2 - i * 6.8);
+    ctx.lineTo(cx + w / 2 - i * 7, top + 2 - i * 3.4);
+    ctx.stroke();
+  }
+  // chimney with a smoke curl on some roofs, moss on others
+  if (kind === 0 || kind === 3) {
+    ctx.fillStyle = '#8d8578';
+    ctx.fillRect(cx + 9, top - h / 2 - 16, 7, 13);
+    ctx.fillStyle = '#a79c8a';
+    ctx.fillRect(cx + 8, top - h / 2 - 18, 9, 3.4);
+    ctx.strokeStyle = 'rgba(240,238,230,0.65)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx + 12.5, top - h / 2 - 20);
+    ctx.quadraticCurveTo(cx + 17, top - h / 2 - 27, cx + 13, top - h / 2 - 33);
+    ctx.stroke();
   } else if (kind === 1) {
     ctx.fillStyle = 'rgba(52,122,80,0.8)';
     for (let i = 0; i < 5; i++) {
@@ -87,7 +134,8 @@ export function drawWallBlock(ctx, cx, cy, height = 40, tint = 0) {
       const my = top - 5 + hash(seed + i + 99) * 10;
       ctx.beginPath(); ctx.ellipse(mx, my, 6, 2.6, 0, 0, Math.PI * 2); ctx.fill();
     }
-  } else if (kind === 2) {
+  }
+  if (kind === 2) {
     const lx = cx + w / 2 - 5, ly = top - 12;
     const glow = ctx.createRadialGradient(lx, ly, 1, lx, ly, 17);
     glow.addColorStop(0, 'rgba(255,205,110,0.95)');
